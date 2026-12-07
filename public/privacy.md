@@ -29,7 +29,7 @@ When a console, emulator, or app connects to play, the server processes:
 - a **pseudonymous device ID**, derived on the server with a secret key from the
   identifier your client sends. The raw MAC address, IDFV, or installation ID is
   never stored or logged;
-- the client **platform** (for example `esp32c6`, `qemu`, `ios`, `qt`);
+- the client **platform** (for example `esp32c6`, `esp32p4`, `qemu`, `ios`, `qt`);
 - the **room**, which is the signature of the cartridge being played;
 - **connection times** and **message sizes in bytes**;
 - operational **event types** such as join, leave, rejected, blocked.

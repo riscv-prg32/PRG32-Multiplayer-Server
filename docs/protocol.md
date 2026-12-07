@@ -135,6 +135,7 @@ deployments MUST follow [the GDPR guide](gdpr.md).
 | Runtime           | `platform` | REQUIRED local source                                                   | Persistence and reset semantics                                            |
 | ----------------- | ---------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | Physical ESP32-C6 | `esp32c6`  | factory base MAC encoded as exactly 12 lowercase hexadecimal characters | stable for the board; MUST NOT be shown or logged in raw form              |
+| Physical ESP32-P4 | `esp32p4`  | factory base MAC encoded as exactly 12 lowercase hexadecimal characters | stable for the board; MUST NOT be shown or logged in raw form              |
 | Espressif QEMU    | `qemu`     | cryptographically random UUID created for the emulator installation     | persist in dedicated NVS; clearing the installation creates a new identity |
 | PRG32-QT          | `prg32-qt` | cryptographically random UUID created by the application                | persist in `QSettings`; a user identity reset creates a new value          |
 | PRG32-iOS         | `prg-ios`  | cryptographically random UUID created by the application                | persist as an app-scoped Keychain item; MUST NOT use IDFA                  |
