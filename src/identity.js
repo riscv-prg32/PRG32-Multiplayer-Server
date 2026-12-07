@@ -1,6 +1,13 @@
 import { createHmac, randomUUID } from 'node:crypto';
 
-export const PLATFORMS = new Set(['esp32c6', 'qemu', 'prg32-qt', 'prg-ios', 'unknown']);
+export const PLATFORMS = new Set([
+  'esp32c6',
+  'esp32p4',
+  'qemu',
+  'prg32-qt',
+  'prg-ios',
+  'unknown',
+]);
 
 export function createIdentity(message, secret) {
   const platform = PLATFORMS.has(message.platform) ? message.platform : 'unknown';
