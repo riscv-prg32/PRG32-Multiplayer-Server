@@ -35,6 +35,15 @@ test('stable IDs are private, stable, and platform separated', () => {
   assert.equal(a.deviceId.includes('raw-id'), false);
 });
 
+test('ESP32-P4 boards keep their own platform', () => {
+  const secret = '01234567890123456789012345678901';
+  const p4 = createIdentity({ platform: 'esp32p4', device_id: '0123456789ab' }, secret);
+  const c6 = createIdentity({ platform: 'esp32c6', device_id: '0123456789ab' }, secret);
+  assert.equal(p4.platform, 'esp32p4');
+  assert.notEqual(p4.deviceId, c6.deviceId);
+  assert.equal(createIdentity({ platform: 'esp32p5' }, secret).platform, 'unknown');
+});
+
 test('rejects signatures that are not strings', () => {
   for (const signature of [123, true, ['game'], { name: 'game' }])
     assert.throws(
